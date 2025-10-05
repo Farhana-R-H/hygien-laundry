@@ -1,0 +1,1791 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <title>Hygien Laundry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Arial', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #f9f9f9;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 10px 20px;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: #003d66;
+    }
+
+    .logo img {
+  height: 40px;
+  margin-right: 1px;  /* 👈 This is the space between logo image and text */
+}
+
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #003d66;
+      font-weight: 600;
+    }
+
+    .book-btn {
+      background-color: #1a73e8;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+
+  /* ===== HERO SECTION ===== */
+.hero {
+  background: url("{% static 'core/images/hero.png' %}") no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* text aligned left on desktop */
+  padding: 0 10%;
+}
+
+.hero-text {
+  padding: 30px 0;
+  max-width: 500px;
+}
+
+.hero-text h4 {
+  color: #4877be;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  color: #002b49;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+.cta-btn {
+  background-color: #4877be;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #365f96; /* darker hover */
+}
+
+/* ===== TABLET (max 1024px) ===== */
+@media (max-width: 1024px) {
+  .hero {
+    background: url("{% static 'core/images/hero-tablet.png' %}") no-repeat center center/cover;
+    justify-content: center; /* move text towards center */
+    padding: 40px;
+  }
+
+  .hero-text {
+    max-width: 600px;
+    text-align: center; /* center-align text */
+  }
+
+  .hero-text h1 {
+    font-size: 32px; /* slightly smaller */
+    color: #fff; /* white on tablet */
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .hero-text h4,
+  .hero-text p {
+    color: #fff; /* white text */
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+}
+
+/* ===== MOBILE (max 768px) ===== */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero {
+    background: url("{% static 'core/images/hero-mobile.png' %}") no-repeat center center/cover;
+    justify-content: center; /* center text on mobile */
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .hero-text h4 {
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .hero-text h1 {
+    font-size: 24px; /* smaller headline for phones */
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .hero-text p {
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .cta-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
+
+
+
+ /* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Modal Content */
+.modal-content {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.modal-content h2 {
+  text-align: center;
+  color: #003d66;
+  margin-bottom: 20px;
+}
+
+/* Form Fields */
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 2px solid #4877be;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* Submit Button */
+.modal-content button[type="submit"] {
+  width: 100%;
+  background-color: #4877be;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.modal-content button[type="submit"]:hover {
+  background-color: #375fa3;
+}
+
+/* ❌ Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+
+
+/* === Track Order Modal Overlay === */
+.track-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 51, 102, 0.6); /* Blue tint */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* === Track Order Modal Box === */
+.track-modal-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0, 51, 102, 0.3);
+  position: relative;
+  text-align: center;
+ 
+}
+
+/* === Close Button === */
+.track-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: #007BFF;
+  cursor: pointer;
+}
+
+/* === Track Form Input & Button === */
+#trackOrderForm input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #f8faff;
+}
+
+#trackOrderForm button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#trackOrderForm button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* === Tracking Steps Section === */
+.track-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  gap: 8px;
+}
+
+/* === Step Bubble === */
+.track-step {
+  flex: 1;
+  background: #e6f0ff;
+  color: #003366;
+  padding: 10px 5px;
+  font-size: 13px;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease;
+  border: 1px solid #cce0ff;
+}
+
+/* === Active Step === */
+.track-step.active {
+  background-color: #007BFF;
+  color: #fff;
+  font-weight: bold;
+  border: 1px solid #0056b3;
+}
+
+
+
+
+/* === Progress Container === */
+.progress-container {
+  width: 100%;
+  margin-top: 30px;
+  position: relative;
+}
+
+/* === Bar Background === */
+.progress-bar-background {
+  height: 6px;
+  background-color: #e0e0e0;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  border-radius: 3px;
+}
+
+/* === Bar Fill (the water-fill effect) === */
+.progress-bar-fill {
+  height: 6px;
+  background-color: #4877be;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  z-index: 1;
+}
+
+/* === Circles + Labels === */
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+  text-align: center;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 50%;
+  border: 3px solid white;
+  z-index: 2;
+}
+
+.progress-step.active .circle {
+  background-color: #002b49;
+}
+
+.label {
+  font-size: 12px;
+  margin-top: 8px;
+  color: #555;
+}
+
+
+.why-laundry-v2 {
+  padding: 60px 0;
+  background-color: #f9f9f9;
+}
+
+.why-laundry-v2 .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: center;
+}
+
+.why-laundry-v2 .left {
+  flex: 1;
+  padding: 20px;
+}
+
+.why-laundry-v2 .left h2 {
+  font-size: 2.5rem;
+  color: #4877be;
+  margin-bottom: 20px;
+}
+
+.why-laundry-v2 .left p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.why-laundry-v2 .left ul {
+  list-style: disc;
+  padding-left: 20px;
+  color: #444;
+}
+
+.why-laundry-v2 .left ul li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.why-laundry-v2 .right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.whatsapp-box {
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff;
+  max-width: 300px;
+}
+
+.whatsapp-box img {
+  width: 150px; /* or 200px or more */
+  margin-bottom: 20px;
+}
+
+.whatsapp-button {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: #4877be;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.whatsapp-button:hover {
+  background-color: #1ebd5b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .why-laundry-v2 .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .why-laundry-v2 .right {
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  /* Fix bullet alignment on mobile */
+  .why-laundry-v2 .left ul {
+    text-align: left;       /* keep bullets left-aligned */
+    display: inline-block;  /* allow centered block */
+    padding-left: 20px;     /* keep bullet spacing */
+  }
+}
+
+
+
+
+
+.location-section {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+}
+
+.map-background {
+  width: 100%;
+  height: 600px;
+  border: 0;
+  filter: brightness(0.8); /* Slight dark effect for better text contrast */
+}
+
+.location-info {
+  position: absolute;
+  top: 50%;
+  right: 5%;               /* 👈 align to the right */
+  left: auto;              /* 👈 override any previous left */
+  transform: translateY(-50%); /* 👈 only move vertically */
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 320px;
+}
+
+.location-info h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  color: #4877be;
+}
+
+.location-info p {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 15px;
+}
+
+.status-open {
+  color: green;
+  font-weight: bold;
+}
+
+.direction-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  background-color: #1a73e8;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.direction-btn:hover {
+  background-color: #155ec9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .location-info {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+
+  .location-section {
+    height: 520px; /* slightly taller on mobile */
+  }
+}
+
+
+
+
+ 
+ .services-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+.services-heading {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  font-weight: 700;
+  color:#4877be
+}
+
+.services-wrapper {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.services-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.service-card {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 360px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: scale(1.03);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.card-title {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.card-details {
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  color: #333;
+  padding: 20px;
+  font-size: 16px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.service-card.active .card-image {
+  opacity: 0;
+}
+
+.service-card.active .card-details {
+  display: flex;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .services-wrapper {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .service-card {
+    width: 100%;
+    height: 320px;
+  }
+}
+
+
+
+
+.process-section {
+  background-color: #f9f9f9;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.section-name {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 60px;
+  color: #4877be;
+}
+
+.process-steps {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.step {
+  width: 22%;
+  
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.step-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.step-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  
+  border: 3px solid #4877be;
+  color: #4877be;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 15px;
+  
+}
+
+.step-icon:hover {
+  background-color: #4877be;
+  color: white;
+  transform: scale(1.05);
+}
+
+.step h3 {
+  font-size: 1.1rem;
+  color: #000000;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.step p {
+  font-size: 0.95rem;
+  color: #555555;
+  margin: 0 auto;
+  max-width: 90%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .process-steps {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step {
+    width: 80%;
+    margin-bottom: 40px;
+  }
+}
+
+
+
+
+
+ 
+
+
+
+.price-section {
+  background-color: #f9f9f9;
+  padding: 50px 20px;
+  color: white;
+}
+
+.section-heading {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  font-weight: 700;
+  color: #4877be;
+}
+
+.price-table {
+  width: 85%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  background-color: white;
+  color: black;
+}
+
+.price-table thead tr {
+  background-color: #333333;
+  color: white;
+}
+
+.price-table th,
+.price-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.left-align {
+  text-align: left;
+}
+
+.right-align {
+  text-align: right;
+  direction: rtl;
+}
+
+.center,
+.price-table td.center,
+.price-table th.center {
+  text-align: center;
+}
+
+.section-divider {
+  background-color: #4877be;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .price-table {
+    font-size: 0.8rem;
+  }
+
+  .section-heading {
+    font-size: 24px;
+  }
+}
+
+
+
+.delivery-wrapper {
+  background-color: #f9f9f9;
+  border-radius: 30px;
+  padding: 60px 30px;
+  margin: 60px 20px;
+}
+
+.delivery-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.delivery-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.delivery-image {
+  flex: 1 1 300px;
+  text-align: center;
+}
+
+.delivery-details {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.service-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.service-feature img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.service-feature h3 {
+  font-size: 1.1rem;
+  margin: 0 0 5px 0;
+}
+
+.service-feature p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .delivery-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .delivery-details {
+    align-items: center;
+  }
+
+  .service-feature {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+
+
+
+.faq-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+}
+
+.faq-section h2 {
+  color: #4877be;
+  margin-bottom: 30px;
+  font-size: 32px;
+  text-align: center;
+}
+
+.faq-box {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  width: 100%;
+  max-width: 1000px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.faq-box details {
+  border-top: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.faq-box details:first-of-type {
+  border-top: none;
+}
+
+.faq-box summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 500;
+  outline: none;
+}
+
+.faq-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-box .arrow {
+  font-size: 16px;
+  color: #4877be;
+  transform: rotate(0deg);
+  transition: transform 0.3s ease;
+}
+
+.faq-box details[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.faq-box p {
+  font-size: 16px;
+  margin-top: 10px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* ✅ Mobile Optimization */
+@media (max-width: 600px) {
+  .faq-section {
+    padding: 40px 15px;
+  }
+
+  .faq-section h2 {
+    font-size: 26px;
+  }
+
+  .faq-box {
+    padding: 20px;
+  }
+
+  .faq-box summary {
+    font-size: 16px;
+  }
+
+  .faq-box p {
+    font-size: 15px;
+  }
+}
+
+
+
+
+.milestones-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 20px;
+  background-color: #4877be;
+  text-align: center;
+}
+
+.milestone {
+  flex: 1 1 200px;
+  max-width: 220px;
+}
+
+.milestone h2 {
+  font-size: 48px;
+  color: white;
+  margin: 0;
+}
+
+.milestone p {
+  font-size: 20px;
+  color: white;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .milestones-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .milestone {
+    max-width: none;
+    width: 100%;
+  }
+
+  .milestone h2 {
+    font-size: 36px;
+  }
+
+  .milestone p {
+    font-size: 18px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="{% static 'core/images/logo.png' %}" alt="Logo" />
+        Hygien Laundry
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About Us</a>
+        <a href="#locateus">Locate Us</a>
+      <!-- <a href="{% url 'coming_soon' %}" class="book-btn">Track Your Order</a> -->
+      </nav>
+    </div>
+  </header>
+<!-- <div class="track-modal-overlay" id="trackModal">
+  <div class="track-modal-content">
+    <button class="track-close-btn" onclick="closeTrackModal()">×</button>
+    <h2>Track Your Order</h2>
+    
+    <form id="trackOrderForm">
+      <input type="text" id="orderIdInput" placeholder="#8606597229" required>
+      <button type="submit">Track</button>
+    </form>
+    
+    <div class="track-steps" id="trackingInfo">
+     
+    </div>
+  </div>
+</div> -->
+
+
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h4>Schedule. Pickup. Deliver.</h4>
+      <h1>UAE’s Best<br>Laundry & Dry Cleaning</h1>
+      <p>We Collect, Clean & Deliver to Your Doorstep</p>
+      <a href="{% url 'coming_soon' %}" class="cta-btn">Schedule Pickup</a>
+
+    </div>
+  </section>
+
+
+
+
+
+
+ <section class="why-laundry-v2">
+  <div class="container">
+    
+    <!-- LEFT SIDE: Text Content -->
+    <div class="left">
+      <h2>Why Choose Hygien Laundry?</h2>
+      <p>Experience unmatched quality and convenience with our premium laundry service.
+        We ensure top-tier hygiene with every wash, using high-temperature and eco-friendly disinfectants.Your clothes return sanitized, fresh-smelling, and safe for even the most sensitive skin.
+
+</p>
+      <ul>
+        <li>Hygienic Wash – Eliminates 99.9% of Germs & Bacteria</li>
+<li>Trusted by Thousands of Happy Customers</li>
+<li>Premium Fabric Care for Delicates & Everyday Wear</li>
+<li>Automated Billing & Easy Online Scheduling</li>
+<li>Professionally Trained Laundry Experts</li>
+
+      </ul>
+    </div>
+
+    <!-- RIGHT SIDE: WhatsApp Image + Button -->
+    <div class="right">
+      <div class="whatsapp-box">
+        <img src="{% static 'core/images/whatsapp-icon.png' %}" alt="WhatsApp Contact">
+        <a href="https://wa.me/971529439947" target="_blank" class="whatsapp-button">Click here to direct message</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section id="services" class="services-section">
+  <h2 class="services-heading">Our Services</h2>
+  <div class="services-wrapper">
+    <div class="service-card" onclick="toggleCard(this)">
+      <div class="card-inner">
+        <img src="{% static 'core/images/dry-clean.png' %}" alt="Dry Cleaning" class="card-image" />
+        <div class="card-title">Dry Cleaning</div>
+        <div class="card-details">Gentle cleaning process using solvents to remove stains and dirt without damaging fabrics.</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleCard(this)">
+      <div class="card-inner">
+        <img src="{% static 'core/images/washing.png' %}" alt="Washing" class="card-image" />
+        <div class="card-title">Washing</div>
+        <div class="card-details">Fresh and thorough cleaning of clothes with care for fabric and color.</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleCard(this)">
+      <div class="card-inner">
+        <img src="{% static 'core/images/steam.png' %}" alt="Steam Cleaning" class="card-image" />
+        <div class="card-title">Steam Cleaning</div>
+        <div class="card-details">Deep cleaning with steam to sanitize, refresh, and remove tough wrinkles and odors.</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleCard(this)">
+      <div class="card-inner">
+        <img src="{% static 'core/images/leather-clean.png' %}" alt="Leather" class="card-image" />
+        <div class="card-title">Leather Cleaning</div>
+        <div class="card-details">Specialized care to clean and protect leather items, restoring shine and softness.</div>
+      </div>
+    </div>
+
+    <div class="service-card" onclick="toggleCard(this)">
+      <div class="card-inner">
+        <img src="{% static 'core/images/ironing.png' %}" alt="Ironing" class="card-image" />
+        <div class="card-title">Ironing</div>
+        <div class="card-details">Neat and crisp finishing service to keep your clothes looking sharp and wrinkle-free.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="process-section">
+  <h2 class="section-name">How Our Laundry Service Works</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-icon">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <h3>Schedule Pickup</h3>
+      <p>Choose your pickup time and service type.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-icon">
+        <i class="fas fa-tshirt"></i>
+      </div>
+      <h3>We Collect</h3>
+      <p>Our agent picks up your clothes from your door.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-icon">
+        <i class="fas fa-soap"></i>
+      </div>
+      <h3>We Clean</h3>
+      <p>Professionally washed, ironed, and packed.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <h3>Delivered Back</h3>
+      <p>Your clothes are delivered fresh and clean!</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<section  id="locateus" class="location-section">
+  <!-- Google Map as Background -->
+  <iframe
+    class="map-background"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.098164437844!2d55.1274191!3d25.0728716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f13565758af99%3A0xf063b2bca268dbbf!2sShams%204!5e0!3m2!1sen!2sae!4v1720687920000!5m2!1sen!2sae"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+
+  <!-- Floating Info Card -->
+  <div class="location-info">
+    <h2>Locate Us</h2>
+    <p><strong>Hygien Laundry</strong><br>
+       Shop No.P07 | Shams Building 4<br>
+       Dubai, UAE
+    </p>
+    <p><strong>Phone:</strong> <a href="tel:+971525129447">+971 525129447</a></p>
+    <p id="open-status" class="status-open">Checking status...</p>
+
+    <div class="hours">
+      <p><strong>Working Hours:</strong></p>
+      <ul style="padding-left: 20px; font-size: 14px; line-height: 1.6;">
+        <p>Monday-Sunday:11:00 AM–11:00 PM</p>
+      </ul>
+    </div>
+
+    <a class="direction-btn" href="https://maps.app.goo.gl/ddQJTCZJy7BxYLsz7" target="_blank">
+      Get Directions
+    </a>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="pricing" class="price-section">
+  <h2 class="section-heading">Our Price List</h2>
+  <div class="table-responsive">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th class="center">No</th>
+          <th class="left-align">Description</th>
+          <th class="center">Steam Pressing<br>(Ironing)</th>
+          <th class="center">Dryclean & Steam Pressing<br>(Washing & Ironing)</th>
+          <th class="right-align">تفصيل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Regular Rates Section Divider -->
+        <tr class="section-divider">
+          <td colspan="5">Regular Rates</td>
+        </tr>
+
+        <!-- Regular Rates Rows -->
+        <tr><td class="center">1</td><td class="left-align">Suit 2 Pcs</td><td class="center">8.00</td><td class="center">20.00</td><td class="right-align">بدلة ٢ قطعة</td></tr>
+        <tr><td class="center">2</td><td class="left-align">Trouser</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">بنطلون</td></tr>
+        <tr><td class="center">3</td><td class="left-align">Jacket</td><td class="center">7.00</td><td class="center">15.00</td><td class="right-align">السترة</td></tr>
+        <tr><td class="center">4</td><td class="left-align">Shirt</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">قميص</td></tr>
+        <tr><td class="center">5</td><td class="left-align">T-shirt</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">تي شيرت</td></tr>
+        <tr><td class="center">6</td><td class="left-align">Shorts</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">سراويل قصيرة</td></tr>
+        <tr><td class="center">7</td><td class="left-align">Kandura</td><td class="center">5.00</td><td class="center">8.00</td><td class="right-align">كندورة</td></tr>
+        <tr><td class="center">8</td><td class="left-align">Gatra</td><td class="center">3.50</td><td class="center">7.00</td><td class="right-align">جاترا</td></tr>
+        <tr><td class="center">9</td><td class="left-align">Lungi</td><td class="center">3.00</td><td class="center">5.00</td><td class="right-align">لونجي</td></tr>
+        <tr><td class="center">10</td><td class="left-align">Vest</td><td class="center">3.00</td><td class="center">5.00</td><td class="right-align">سترة</td></tr>
+        <tr><td class="center">11</td><td class="left-align">Abaya</td><td class="center">6.00</td><td class="center">12.00</td><td class="right-align">عباية</td></tr>
+        <tr><td class="center">12</td><td class="left-align">Tie</td><td class="center">2.50</td><td class="center">5.00</td><td class="right-align">ربطة عنق</td></tr>
+        <tr><td class="center">13</td><td class="left-align">Sheila</td><td class="center">3.50</td><td class="center">7.00</td><td class="right-align">شيلة</td></tr>
+        <tr><td class="center">14</td><td class="left-align">Dress (Mini)</td><td class="center">7.00</td><td class="center">12.00</td><td class="right-align">فستان (ميني)</td></tr>
+        <tr><td class="center">15</td><td class="left-align">Dress (Large)</td><td class="center">10.00</td><td class="center">16.00</td><td class="right-align">فستان (كبير)</td></tr>
+        <tr><td class="center">16</td><td class="left-align">Blouse</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">بلوزة</td></tr>
+        <tr><td class="center">17</td><td class="left-align">Skirt</td><td class="center">4.00</td><td class="center">8.00</td><td class="right-align">تنورة</td></tr>
+        <tr><td class="center">18</td><td class="left-align">Saree</td><td class="center">7.00</td><td class="center">12.00</td><td class="right-align">ساري</td></tr>
+        <tr><td class="center">19</td><td class="left-align">Sweater</td><td class="center">4.00</td><td class="center">8.00</td><td class="right-align">سترة</td></tr>
+        <tr><td class="center">20</td><td class="left-align">Pyjama</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">بيجامة</td></tr>
+        <tr><td class="center">21</td><td class="left-align">Khammis</td><td class="center">3.00</td><td class="center">6.00</td><td class="right-align">خمس</td></tr>
+        <tr><td class="center">22</td><td class="left-align">Bed Sheet</td><td class="center">6.00</td><td class="center">12.00</td><td class="right-align">غطاء السرير</td></tr>
+        <tr><td class="center">23</td><td class="left-align">Bed Cover</td><td class="center">8.00</td><td class="center">15.00</td><td class="right-align">غطاء السرير</td></tr>
+        <tr><td class="center">24</td><td class="left-align">Pillow Case</td><td class="center">2.50</td><td class="center">5.00</td><td class="right-align">كيس وسادة</td></tr>
+        <tr><td class="center">25</td><td class="left-align">Pillow</td><td class="center">—</td><td class="center">10.00</td><td class="right-align">وسادة</td></tr>
+        <tr><td class="center">26</td><td class="left-align">Blanket</td><td class="center">—</td><td class="center">15/20</td><td class="right-align">بطانية</td></tr>
+        <tr><td class="center">27</td><td class="left-align">Comforter</td><td class="center">—</td><td class="center">15/20</td><td class="right-align">المعزي</td></tr>
+        <tr><td class="center">28</td><td class="left-align">Curtain Asper Size</td><td class="center">—</td><td class="center">—</td><td class="right-align">سجادة</td></tr>
+        <tr><td class="center">29</td><td class="left-align">Carpet Asper Size</td><td class="center">per sqm</td><td class="center">22.00</td><td class="right-align">سجادة حجم أسبر</td></tr>
+        <tr><td class="center">30</td><td class="left-align">Towel</td><td class="center">—</td><td class="center">5.00</td><td class="right-align">منشفة حجم أسبر</td></tr>
+
+        <!-- Corporate Rates Section Divider -->
+        <tr class="section-divider">
+          <td colspan="5">Corporate Rate (Hotels / Saloons)</td>
+        </tr>
+
+        <!-- Corporate Rates -->
+        <tr><td class="center">31</td><td class="left-align">Bed Sheet</td><td class="center">5.00</td><td class="center">10.00</td><td class="right-align">غطاء السرير</td></tr>
+        <tr><td class="center">32</td><td class="left-align">Bed Cover</td><td class="center">6.00</td><td class="center">12.00</td><td class="right-align">غطاء السرير</td></tr>
+        <tr><td class="center">33</td><td class="left-align">Towel (L)</td><td class="center">—</td><td class="center">4.00</td><td class="right-align">منشفة (L)</td></tr>
+        <tr><td class="center">34</td><td class="left-align">Towel (M)</td><td class="center">—</td><td class="center">3.00</td><td class="right-align">منشفة (M)</td></tr>
+        <tr><td class="center">35</td><td class="left-align">Towel (S/Face)</td><td class="center">—</td><td class="center">1.00</td><td class="right-align">منشفة (S/Face)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+<section class="delivery-wrapper">
+  <div class="delivery-content">
+
+    <!-- Left side: Pickup van image -->
+    <div class="delivery-image">
+      <img src="{% static 'core/images/pickup-van.png' %}" alt="Laundry Pickup Van">
+    </div>
+
+    <!-- Right side: Features -->
+    <div class="delivery-details">
+      <div class="service-feature">
+        <img src="{% static 'core/images/express-delivery.png' %}" alt="Express Delivery">
+        <div>
+          <h3>Express Delivery</h3>
+          <p>Get your laundry done within 24 hours for urgent needs.</p>
+        </div>
+      </div>
+
+     
+      <div class="service-feature">
+        <img src="{% static 'core/images/free-pickup.png' %}" alt="Free Pickup & Delivery">
+        <div>
+          <h3>Free Pickup & Delivery</h3>
+          <p>Doorstep service included, no extra charges.</p>
+        </div>
+      </div>
+
+      <div class="service-feature">
+        <img src="{% static 'core/images/tracking.png' %}" alt="Order Tracking">
+        <div>
+          <h3>Order Tracking</h3>
+          <p>Track your laundry status in real-time via our website.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<section id="faq" class="faq-section">
+  <h2>FAQ</h2>
+
+  <div class="faq-box">
+    <details>
+      <summary>
+        <span>Do you offer same-day or express services?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>Yes, we offer express and same-day services for your convenience. Just let us know at the time of booking, and we’ll prioritize your order.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>Do you clean delicate or luxury fabrics like silk, wool, or leather?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>Absolutely. Our specialists are trained in handling high-end and delicate fabrics such as silk, wool, and leather with utmost care.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>Do you charge extra for pickup or delivery?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>No, we offer free pickup and delivery services with all orders, ensuring hassle-free convenience for our customers.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>Can someone else receive the delivery if I am not home?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>Yes, if you're not available, our delivery personnel will typically leave the package safely at your door or with a trusted recipient. Please inform us in advance if you have specific instructions.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>What happens if my clothes get damaged or lost?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>In rare cases of damage or loss, we follow a compensation policy of up to 3 times the cleaning charge of the item. Please report any issues within 12 hours of delivery. Items not collected within 30 days may be disposed of.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>Can I track my order status online or via WhatsApp?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>Yes, you can track your order status through our website using your registered phone number or order ID. We also provide WhatsApp updates for real-time tracking.</p>
+    </details>
+
+    <details>
+      <summary>
+        <span>What areas or cities do you serve?</span>
+        <span class="arrow">&#9662;</span>
+      </summary>
+      <p>We currently serve multiple locations across Dubai, including Jumeirah Beach Residence, Jumeirah Village Circle, Dubai Marina, Al Quoz, Meydan, and Business Bay.</p>
+    </details>
+  </div>
+</section>
+
+
+
+
+<section class="milestones-section" id="milestones">
+  <div class="milestone">
+    <h2><span data-target="1000000">0</span>+</h2>
+    <p>Clothes Cleaned</p>
+  </div>
+  <div class="milestone">
+    <h2><span data-target="1000">0</span>+</h2>
+    <p>Happy Regular Customers</p>
+  </div>
+  <div class="milestone">
+    <h2><span data-target="6">0</span>+</h2>
+    <p>Serving Locations in Dubai</p>
+  </div>
+  <div class="milestone">
+    <h2><span data-target="30">0</span>+</h2>
+    <p>Corporate Clients</p>
+  </div>
+</section>
+
+
+<script>
+  function togglePanel(button) {
+    button.classList.toggle("active");
+    const panel = button.nextElementSibling;
+    if (panel.classList.contains("open")) {
+      panel.classList.remove("open");
+    } else {
+      panel.classList.add("open");
+    }
+  }
+</script>
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('active');
+  }
+
+  // Auto-scroll every 5 seconds
+  const scrollContainer = document.querySelector('.services-wrapper');
+  let scrollAmount = 0;
+  const scrollStep = 320; // Card width + margin
+
+  setInterval(() => {
+    if (!scrollContainer) return;
+
+    scrollAmount += scrollStep;
+    if (scrollAmount >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
+      scrollAmount = 0;
+    }
+    scrollContainer.scrollTo({
+      left: scrollAmount,
+      behavior: 'smooth'
+    });
+  }, 5000);
+</script>
+
+
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('active');
+  }
+</script>
+
+
+
+<script>
+  const openingHour = 11;  // 11 AM
+  const closingHour = 23;  // 11 PM
+
+  function updateOpenStatus() {
+    const now = new Date();
+    const currentHour = now.getHours();
+
+    const statusText = document.getElementById("open-status");
+    if (currentHour >= openingHour && currentHour < closingHour) {
+      statusText.textContent = "Open Now";
+      statusText.style.color = "green";
+    } else {
+      statusText.textContent = "Closed Now";
+      statusText.style.color = "red";
+    }
+  }
+
+  updateOpenStatus();
+</script>
+
+
+
+
+<script>
+function animateCounters() {
+  const counters = document.querySelectorAll("#milestones span");
+
+  counters.forEach(counter => {
+    counter.innerText = "0";
+    const target = +counter.getAttribute("data-target");
+
+    const updateCount = () => {
+      const current = +counter.innerText;
+      const increment = Math.ceil(target / 200); // Adjust speed here
+
+      if (current < target) {
+        counter.innerText = current + increment;
+        setTimeout(updateCount, 10);
+      } else {
+        counter.innerText = target;
+      }
+    };
+
+    updateCount();
+  });
+}
+
+const section = document.querySelector("#milestones");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+    }
+  });
+}, {
+  threshold: 0.5
+});
+
+observer.observe(section);
+</script>
+
+
+
+
+
+ <!-- <div class="modal-overlay" id="pickupModal">
+    <div class="modal-content">
+      <h2>Schedule Your Pickup</h2>
+      <form id="pickupForm">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        
+        <select name="area" required>
+          <option value="" disabled selected>Select Area</option>
+          <option value="Jumeirah Beach Residence">Jumeirah Beach Residence</option>
+          <option value="Jumeirah Village Circle">Jumeirah Village Circle</option>
+          <option value="Dubai Marina">Dubai Marina</option>
+          <option value="Al Quoz">Al Quoz</option>
+          <option value="Business Bay">Business Bay</option>
+          <option value="Meydan">Meydan</option>
+        </select>
+        
+        <textarea name="address" placeholder="Address" required></textarea>
+        
+        <select name="item" required>
+          <option value="" disabled selected>Select Service</option>
+          <option value="Clothes">Dry Cleaning</option>
+          <option value="Curtains">Steam Cleaning</option>
+          <option value="Bedding">Washing & Ironing</option>
+          <option value="Luxury Fabrics">Luxury Fabrics</option>
+        </select>
+        
+        <button type="submit">Submit</button>
+      </form>
+      <button class="close-btn" onclick="closeModal()">×</button>
+
+    </div>
+  </div> -->
+
+  <!-- 👇 Add the script just below the modal -->
+ <!-- <script>
+  const modal = document.getElementById("pickupModal");
+  const ctaBtn = document.querySelector(".cta-btn");
+
+  ctaBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.style.display = "flex";
+  });
+
+  function closeModal() {
+    modal.style.display = "none";
+  }
+
+  document.getElementById("pickupForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = {
+      name: document.querySelector('[name="name"]').value,
+      phone: document.querySelector('[name="phone"]').value,
+      area: document.querySelector('[name="area"]').value,
+      address: document.querySelector('[name="address"]').value,
+      item: document.querySelector('[name="item"]').value,
+    };
+
+    try {
+      const response = await fetch('/schedule-pickup/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        alert(
+          `✅ Pickup scheduled!\nTracking ID: ${data.order_id}\n\n🧺 Thank you, ${formData.name}!\nWe’ll contact you shortly to arrange the pickup.`
+        );
+        closeModal();
+        this.reset();
+      } else {
+        alert(data.message || 'Something went wrong!');
+      }
+    } catch (err) {
+      alert('⚠️ Failed to submit. Please try again.');
+    }
+  });
+</script> -->
+
+
+
+
+
+<!-- <script>
+document.querySelector('.book-btn[href="#track"]').addEventListener('click', function (e) {
+  e.preventDefault();
+  document.getElementById('trackModal').style.display = 'flex';
+});
+
+function closeTrackModal() {
+  document.getElementById('trackModal').style.display = 'none';
+}
+
+document.getElementById('trackOrderForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const orderId = document.getElementById('orderIdInput').value.trim();
+  const trackingInfo = document.getElementById('trackingInfo');
+  trackingInfo.innerHTML = 'Checking...';
+
+  try {
+    const response = await fetch(`/track-order/?order_id=${encodeURIComponent(orderId)}`);
+    const data = await response.json();
+
+    if (data.status) {
+      const steps = ['Scheduled', 'Picked', 'In Process', 'Delivered'];
+      const statusIndex = steps.indexOf(data.status);
+
+      let stepCircles = steps.map((step, i) => `
+        <div class="progress-step ${i <= statusIndex ? 'active' : ''}">
+          <div class="circle"></div>
+          <span class="label">${step}</span>
+        </div>
+      `).join('');
+
+      const progressWidth = (statusIndex / (steps.length - 1)) * 100;
+
+      trackingInfo.innerHTML = `
+        <div class="progress-container">
+          <div class="progress-bar-background">
+            <div class="progress-bar-fill" style="width: ${progressWidth}%"></div>
+          </div>
+          <div class="progress-steps">${stepCircles}</div>
+        </div>
+      `;
+    } else {
+      trackingInfo.innerHTML = `<p style="color:red;">${data.error || "Order not found."}</p>`;
+    }
+  } catch (err) {
+    trackingInfo.innerHTML = `<p style="color:red;">Something went wrong. Please try again.</p>`;
+  }
+});
+</script> -->
+
+
+
+
+
+</body>
+</html>

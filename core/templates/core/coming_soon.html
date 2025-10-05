@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feature Coming Soon</title>
+  <style>
+    /* ===== BODY ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff; /* White background */
+      margin: 0;
+      height: 100vh; /* Full viewport height */
+      display: flex;
+      align-items: center; /* Vertical center */
+      justify-content: center; /* Horizontal center */
+      text-align: center;
+      color: #333;
+      padding: 20px; /* for small screens */
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* ===== IMAGE ===== */
+    .icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .center-image {
+      max-width: 100px; /* adjust size */
+      width: 100%;
+      height: auto;
+    }
+
+    /* ===== HEADINGS & TEXT ===== */
+    h1 {
+      color: #4877be; /* Theme blue */
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      padding: 12px 24px;
+      background: #4877be; /* Theme blue */
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #365f96; /* Darker shade of blue */
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 2em;
+      }
+      p {
+        font-size: 1rem;
+      }
+      .center-image {
+        max-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Centered Static Image -->
+    <div class="icon">
+      <img src="{% static 'core/images/logo.png' %}" alt="Washing Machine" class="center-image">
+    </div>
+
+    <h1>New Feature Coming Soon!</h1>
+    <p>We are currently updating our system to make online pickup scheduling and tracking even easier.</p>
+    <p>Stay tuned — it will be live shortly!</p>
+
+    <a class="btn" href="/">Back to Home</a>
+  </div>
+
+</body>
+</html>
